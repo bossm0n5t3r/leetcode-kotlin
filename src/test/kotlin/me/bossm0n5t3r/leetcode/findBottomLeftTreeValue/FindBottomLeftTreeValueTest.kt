@@ -17,7 +17,7 @@ class FindBottomLeftTreeValueTest {
                 TestData(TreeNodeUtil.generateTreeNodeOrNull(listOf(2, 1, 3)), 1),
                 TestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(1, 2, 3, 4, null, 5, 6, null, null, 7)
+                        listOf(1, 2, 3, 4, null, 5, 6, null, null, 7),
                     ),
                     7,
                 ),

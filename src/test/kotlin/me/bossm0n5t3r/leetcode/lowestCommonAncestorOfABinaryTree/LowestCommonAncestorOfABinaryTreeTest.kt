@@ -22,7 +22,7 @@ class LowestCommonAncestorOfABinaryTreeTest {
                 TestData(
                     root =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4)
+                            listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4),
                         ),
                     p = TreeNode(5),
                     q = TreeNode(1),
@@ -31,7 +31,7 @@ class LowestCommonAncestorOfABinaryTreeTest {
                 TestData(
                     root =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4)
+                            listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4),
                         ),
                     p = TreeNode(5),
                     q = TreeNode(4),

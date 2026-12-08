@@ -20,7 +20,7 @@ class FourSum {
                                     sortedNums[j],
                                     sortedNums[low],
                                     sortedNums[high],
-                                )
+                                ),
                             )
                             while (low < high && sortedNums[low] == sortedNums[low + 1]) {
                                 low++

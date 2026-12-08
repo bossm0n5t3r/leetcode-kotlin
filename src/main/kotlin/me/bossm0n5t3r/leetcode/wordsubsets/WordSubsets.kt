@@ -25,7 +25,7 @@ class WordSubsets {
         }
 
         private operator fun MutableMap<Char, Int>.plus(
-            other: Map<Char, Int>
+            other: Map<Char, Int>,
         ): MutableMap<Char, Int> {
             for ((key, value) in other) {
                 this[key] = maxOf(this.getOrDefault(key, 0), value)

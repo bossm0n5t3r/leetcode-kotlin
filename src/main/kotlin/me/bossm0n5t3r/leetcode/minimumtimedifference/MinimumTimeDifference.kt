@@ -7,7 +7,7 @@ class MinimumTimeDifference {
                 timePoints
                     .map { it.toHHMM() }
                     .sortedWith(
-                        compareBy<Pair<Int, Int>> { it.first }.then(compareBy { it.second })
+                        compareBy<Pair<Int, Int>> { it.first }.then(compareBy { it.second }),
                     )
             val additionalTimePoints = sortedTimePoints.first() + "24:00".toHHMM()
             return (sortedTimePoints + additionalTimePoints).windowed(2).minOf {

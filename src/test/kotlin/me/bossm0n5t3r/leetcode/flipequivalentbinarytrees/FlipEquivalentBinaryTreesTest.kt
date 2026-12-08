@@ -16,10 +16,10 @@ class FlipEquivalentBinaryTreesTest {
             listOf(
                 TestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(1, 2, 3, 4, 5, 6, null, null, null, 7, 8)
+                        listOf(1, 2, 3, 4, 5, 6, null, null, null, 7, 8),
                     ),
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(1, 3, 2, null, 6, 4, 5, null, null, null, null, 8, 7)
+                        listOf(1, 3, 2, null, 6, 4, 5, null, null, null, null, 8, 7),
                     ),
                     true,
                 ),

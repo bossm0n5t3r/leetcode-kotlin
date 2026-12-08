@@ -35,9 +35,9 @@ class LeetCodeClientTest {
 
         assertDoesNotThrow {
             Json.decodeFromString<
-                LeetCodeClient.GraphQLResponse<LeetCodeClient.DailyLeetCodeProblem>
+                LeetCodeClient.GraphQLResponse<LeetCodeClient.DailyLeetCodeProblem>,
             >(
-                responseString
+                responseString,
             )
         }
     }
@@ -49,7 +49,7 @@ class LeetCodeClientTest {
                 mapOf(
                     "query" to "dummy query",
                     "variables" to Json.encodeToString(mapOf("titleSlug" to "dummy-title-slug")),
-                )
+                ),
             )
         assertEquals(
             "{\"query\":\"dummy query\",\"variables\":\"{\\\"titleSlug\\\":\\\"dummy-title-slug\\\"}\"}",

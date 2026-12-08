@@ -17,11 +17,11 @@ class LeafSimilarTreesTest {
                 TestData(
                     root1 =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(3, 5, 1, 6, 2, 9, 8, null, null, 7, 4)
+                            listOf(3, 5, 1, 6, 2, 9, 8, null, null, 7, 4),
                         ),
                     root2 =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(3, 5, 1, 6, 7, 4, 2, null, null, null, null, null, null, 9, 8)
+                            listOf(3, 5, 1, 6, 7, 4, 2, null, null, null, null, null, null, 9, 8),
                         ),
                     result = true,
                 ),

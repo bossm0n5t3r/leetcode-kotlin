@@ -45,7 +45,7 @@ class LongestZigzagPathInABinaryTree {
                                     ZigZagCount(
                                         dir = Direction.RIGHT,
                                         count = zigZagCount.count + 1,
-                                    )
+                                    ),
                             )
                         }
                     }
@@ -54,7 +54,10 @@ class LongestZigzagPathInABinaryTree {
                         if (curLeft != null) {
                             stack.push(
                                 curLeft to
-                                    ZigZagCount(dir = Direction.LEFT, count = zigZagCount.count + 1)
+                                    ZigZagCount(
+                                        dir = Direction.LEFT,
+                                        count = zigZagCount.count + 1,
+                                    ),
                             )
                         }
                         if (curRight != null) {

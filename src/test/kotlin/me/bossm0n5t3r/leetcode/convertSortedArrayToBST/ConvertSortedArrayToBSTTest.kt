@@ -46,7 +46,7 @@ class ConvertSortedArrayToBSTTest {
                 TreeNodeUtil.isEqual(
                     convertSortedArrayToBST.sortedArrayToBST(test.nums),
                     test.result!!,
-                )
+                ),
             )
         }
     }

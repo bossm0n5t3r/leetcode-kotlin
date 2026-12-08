@@ -21,7 +21,7 @@ class MaximumLevelSumOfABinaryTreeTest {
                 TestData(
                     root =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(989, null, 10250, 98693, -89388, null, null, null, -32127)
+                            listOf(989, null, 10250, 98693, -89388, null, null, null, -32127),
                         ),
                     result = 2,
                 ),

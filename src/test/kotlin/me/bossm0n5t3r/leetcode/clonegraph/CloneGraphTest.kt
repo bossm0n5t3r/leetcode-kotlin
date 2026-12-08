@@ -17,7 +17,7 @@ class CloneGraphTest {
         val tests =
             listOf(
                 TestData(
-                    NodeUtil.generateNodeOrNull("[[2,4],[1,3],[2,4],[1,3]]".toListOfIntList())
+                    NodeUtil.generateNodeOrNull("[[2,4],[1,3],[2,4],[1,3]]".toListOfIntList()),
                 ),
                 TestData(NodeUtil.generateNodeOrNull("[[]]".toListOfIntList())),
                 TestData(NodeUtil.generateNodeOrNull("[]".toListOfIntList())),

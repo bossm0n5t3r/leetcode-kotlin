@@ -18,7 +18,7 @@ class NumberOfGoodLeafNodesPairsTest {
                 TestData(TreeNodeUtil.generateTreeNodeOrNull(listOf(1, 2, 3, 4, 5, 6, 7)), 3, 2),
                 TestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(7, 1, 4, 6, null, 5, 3, null, null, null, null, null, 2)
+                        listOf(7, 1, 4, 6, null, 5, 3, null, null, null, null, null, 2),
                     ),
                     3,
                     1,

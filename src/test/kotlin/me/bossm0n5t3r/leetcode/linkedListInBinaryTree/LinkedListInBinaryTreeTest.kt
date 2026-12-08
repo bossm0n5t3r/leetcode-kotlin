@@ -37,7 +37,7 @@ class LinkedListInBinaryTreeTest {
                             null,
                             1,
                             3,
-                        )
+                        ),
                     ),
                     true,
                 ),
@@ -62,7 +62,7 @@ class LinkedListInBinaryTreeTest {
                             null,
                             1,
                             3,
-                        )
+                        ),
                     ),
                     true,
                 ),
@@ -87,7 +87,7 @@ class LinkedListInBinaryTreeTest {
                             null,
                             1,
                             3,
-                        )
+                        ),
                     ),
                     false,
                 ),

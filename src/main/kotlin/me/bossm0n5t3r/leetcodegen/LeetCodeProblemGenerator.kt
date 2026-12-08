@@ -92,7 +92,7 @@ object LeetCodeProblemGenerator {
                 - [$url]($url)
                 
                 """
-                        .trimIndent()
+                        .trimIndent(),
                 )
 
             // Create Problem
@@ -110,7 +110,7 @@ object LeetCodeProblemGenerator {
                     "package me.bossm0n5t3r.leetcode.$filePath\n\n" +
                         "class $pascalCaseProblemName {\n" +
                         "${sampleCodeString}\n" +
-                        "}\n"
+                        "}\n",
                 )
         } catch (e: Exception) {
             println("Error: ${e.message}")
@@ -146,7 +146,7 @@ object LeetCodeProblemGenerator {
                         testClassName = pascalCaseTestClassName,
                         methodParametersAndResultAsString = methodParametersAndResultAsString,
                         exampleTestcases = exampleTestcases,
-                    )
+                    ),
                 )
         } catch (e: Exception) {
             println("Error: ${e.message}")

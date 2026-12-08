@@ -71,7 +71,7 @@ class FindAllPossibleRecipesFromGivenSuppliesTest {
 
         for (testData in testDataList) {
             assertThat(
-                    sut.findAllRecipes(testData.recipes, testData.ingredients, testData.supplies)
+                    sut.findAllRecipes(testData.recipes, testData.ingredients, testData.supplies),
                 )
                 .containsExactlyElementsOf(testData.result)
         }

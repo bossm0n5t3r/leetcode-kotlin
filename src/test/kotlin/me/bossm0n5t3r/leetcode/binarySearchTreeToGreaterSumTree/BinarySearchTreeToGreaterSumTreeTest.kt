@@ -16,7 +16,7 @@ class BinarySearchTreeToGreaterSumTreeTest {
             listOf(
                 TestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8)
+                        listOf(4, 1, 6, 0, 2, 5, 7, null, null, null, 3, null, null, null, 8),
                     ),
                     TreeNodeUtil.generateTreeNodeOrNull(
                         listOf(
@@ -35,7 +35,7 @@ class BinarySearchTreeToGreaterSumTreeTest {
                             null,
                             null,
                             8,
-                        )
+                        ),
                     ),
                 ),
                 TestData(

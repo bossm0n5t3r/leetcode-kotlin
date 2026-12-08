@@ -19,7 +19,7 @@ class StringUtilTest {
                     intArrayOf(1, 4, 4, 5),
                     intArrayOf(2, 4, 2, 2),
                     intArrayOf(2, 4, 2, 2),
-                )
+                ),
             )
 
         assertThat("[[1,2],[2,3],[5],[0],[5],[],[]]".toArrayOfIntArray())
@@ -32,7 +32,7 @@ class StringUtilTest {
                     intArrayOf(5),
                     intArrayOf(),
                     intArrayOf(),
-                )
+                ),
             )
 
         assertThat("[[1,2,3,4],[1,2],[3,4],[0,4],[]]".toArrayOfIntArray())
@@ -43,7 +43,7 @@ class StringUtilTest {
                     intArrayOf(3, 4),
                     intArrayOf(0, 4),
                     intArrayOf(),
-                )
+                ),
             )
     }
 }

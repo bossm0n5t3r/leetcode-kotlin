@@ -36,7 +36,7 @@ internal class AddTwoNumbersTest {
             )
         tests.forEach { test ->
             assertTrue(
-                ListNodeUtil.isEqual(addTwoNumbers.addTwoNumbers(test.l1, test.l2), test.result)
+                ListNodeUtil.isEqual(addTwoNumbers.addTwoNumbers(test.l1, test.l2), test.result),
             )
         }
     }

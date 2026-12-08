@@ -36,12 +36,12 @@ object LeetCodeClient {
 
     @Serializable
     data class QuestionWrapper(
-        val question: DailyLeetCodeProblem.ActiveDailyCodingChallengeQuestion.Question
+        val question: DailyLeetCodeProblem.ActiveDailyCodingChallengeQuestion.Question,
     )
 
     @Serializable
     data class DailyLeetCodeProblem(
-        val activeDailyCodingChallengeQuestion: ActiveDailyCodingChallengeQuestion
+        val activeDailyCodingChallengeQuestion: ActiveDailyCodingChallengeQuestion,
     ) {
         @Serializable
         data class ActiveDailyCodingChallengeQuestion(val link: String, val question: Question) {
@@ -103,7 +103,7 @@ object LeetCodeClient {
     }
 
     private fun DailyLeetCodeProblem.ActiveDailyCodingChallengeQuestion.Question.toLeetCodeProblem(
-        titleSlug: String
+        titleSlug: String,
     ): LeetCodeProblem {
         val sampleCodes: List<String> = this.codeSnippets.toSampleCodes()
         return LeetCodeProblem(
@@ -140,7 +140,7 @@ object LeetCodeClient {
                         mapOf(
                             "query" to GET_LEET_CODE_PROBLEM_BY_TITLE_SLUG_QUERY,
                             "variables" to Json.encodeToString(mapOf("titleSlug" to titleSlug)),
-                        )
+                        ),
                     )
                 }
                 .bodyAsText()
@@ -151,7 +151,7 @@ object LeetCodeClient {
     }
 
     suspend fun getLeetCodeContestProblemTitleSlugsByContestSlug(
-        contestSlug: String
+        contestSlug: String,
     ): List<String> {
         val response =
             client
@@ -162,7 +162,7 @@ object LeetCodeClient {
                         mapOf(
                             "query" to GET_LEET_CODE_CONTEST_PROBLEMS_BY_CONTEST_SLUG_QUERY,
                             "variables" to Json.encodeToString(mapOf("contestSlug" to contestSlug)),
-                        )
+                        ),
                     )
                 }
                 .bodyAsText()

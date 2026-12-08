@@ -22,7 +22,10 @@ class ReverseLinkedListTest {
                     head = ListNodeUtil.generateListNode(1, 2),
                     result = listOf(2, 1),
                 ),
-                ReverseLinkedListTestData(head = ListNodeUtil.generateListNode(), result = listOf()),
+                ReverseLinkedListTestData(
+                    head = ListNodeUtil.generateListNode(),
+                    result = listOf(),
+                ),
             )
         tests.forEach { test ->
             assertEquals(

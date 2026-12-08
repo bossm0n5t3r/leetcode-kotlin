@@ -1,21 +1,20 @@
 package me.bossm0n5t3r.leetcode.utils
 
 object StringUtil {
-    fun String.toArrayOfIntArray(): Array<IntArray> =
-        runCatching {
-                this.drop(2)
-                    .dropLast(2)
-                    .takeIf { it.isNotBlank() }
-                    ?.split("],[")
-                    ?.map {
-                        if (it.isBlank()) {
-                            return@map intArrayOf()
-                        }
-                        it.split(",").map { c -> c.toInt() }.toIntArray()
-                    }
-                    ?.toTypedArray() ?: emptyArray()
+    fun String.toArrayOfIntArray(): Array<IntArray> = runCatching {
+        this.drop(2)
+            .dropLast(2)
+            .takeIf { it.isNotBlank() }
+            ?.split("],[")
+            ?.map {
+                if (it.isBlank()) {
+                    return@map intArrayOf()
+                }
+                it.split(",").map { c -> c.toInt() }.toIntArray()
             }
-            .getOrElse { emptyArray() }
+            ?.toTypedArray() ?: emptyArray()
+    }
+        .getOrElse { emptyArray() }
 
     fun String.toIntArray(): IntArray =
         this.takeIf { it.isNotBlank() }

@@ -86,7 +86,7 @@ object LeetCodeHelper {
         val moveMethod = if (trackedByGit) "git mv" else "filesystem move"
         println(
             "Package path renamed with $moveMethod: " +
-                "${existingPath.toAbsolutePath()} -> ${lowercasePath.toAbsolutePath()}"
+                "${existingPath.toAbsolutePath()} -> ${lowercasePath.toAbsolutePath()}",
         )
         return lowercasePath
     }

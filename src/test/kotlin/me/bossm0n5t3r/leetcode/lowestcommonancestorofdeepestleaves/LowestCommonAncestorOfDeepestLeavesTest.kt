@@ -16,7 +16,7 @@ class LowestCommonAncestorOfDeepestLeavesTest {
             listOf(
                 TestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4)
+                        listOf(3, 5, 1, 6, 2, 0, 8, null, null, 7, 4),
                     ),
                     TreeNodeUtil.generateTreeNodeOrNull(listOf(2, 7, 4)),
                 ),

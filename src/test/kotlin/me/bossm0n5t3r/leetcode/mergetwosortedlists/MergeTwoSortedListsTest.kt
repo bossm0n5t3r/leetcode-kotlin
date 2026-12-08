@@ -39,7 +39,7 @@ class MergeTwoSortedListsTest {
                 ListNodeUtil.isEqual(
                     mergeTwoSortedLists.mergeTwoLists(test.l1, test.l2),
                     test.result,
-                )
+                ),
             )
         }
     }

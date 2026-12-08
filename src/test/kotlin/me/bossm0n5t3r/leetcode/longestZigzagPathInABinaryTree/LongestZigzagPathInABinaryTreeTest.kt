@@ -17,14 +17,30 @@ class LongestZigzagPathInABinaryTreeTest {
                 TestData(
                     root =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(1, null, 1, 1, 1, null, null, 1, 1, null, 1, null, null, null, 1)
+                            listOf(
+                                1,
+                                null,
+                                1,
+                                1,
+                                1,
+                                null,
+                                null,
+                                1,
+                                1,
+                                null,
+                                1,
+                                null,
+                                null,
+                                null,
+                                1,
+                            ),
                         ),
                     result = 3,
                 ),
                 TestData(
                     root =
                         TreeNodeUtil.generateTreeNodeOrNull(
-                            listOf(1, 1, 1, null, 1, null, null, 1, 1, null, 1)
+                            listOf(1, 1, 1, null, 1, null, null, 1, 1, null, 1),
                         ),
                     result = 4,
                 ),

@@ -50,7 +50,7 @@ class MergeInBetweenLinkedListsTest {
                 ListNodeUtil.isEqual(
                     sut.mergeInBetween(test.list1, test.a, test.b, test.list2),
                     test.result,
-                )
+                ),
             )
         }
     }

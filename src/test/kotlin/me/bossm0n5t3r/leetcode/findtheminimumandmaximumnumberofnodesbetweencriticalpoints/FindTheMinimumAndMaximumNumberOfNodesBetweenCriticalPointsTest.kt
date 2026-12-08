@@ -34,7 +34,10 @@ class FindTheMinimumAndMaximumNumberOfNodesBetweenCriticalPointsTest {
             listOf(
                 TestData(ListNodeUtil.generateListNode(3, 1), intArrayOf(-1, -1)),
                 TestData(ListNodeUtil.generateListNode(5, 3, 1, 2, 5, 1, 2), intArrayOf(1, 3)),
-                TestData(ListNodeUtil.generateListNode(1, 3, 2, 2, 3, 2, 2, 2, 7), intArrayOf(3, 3)),
+                TestData(
+                    ListNodeUtil.generateListNode(1, 3, 2, 2, 3, 2, 2, 2, 7),
+                    intArrayOf(3, 3),
+                ),
             )
 
         for (testData in testDataList) {

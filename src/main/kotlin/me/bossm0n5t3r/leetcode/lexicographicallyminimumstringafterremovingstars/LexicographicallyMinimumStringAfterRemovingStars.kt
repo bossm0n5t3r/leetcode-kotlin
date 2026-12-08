@@ -7,7 +7,7 @@ class LexicographicallyMinimumStringAfterRemovingStars {
         fun clearStars(s: String): String {
             val priorityQueue =
                 PriorityQueue(
-                    compareBy<Pair<Char, Int>> { it.first }.thenByDescending { it.second }
+                    compareBy<Pair<Char, Int>> { it.first }.thenByDescending { it.second },
                 )
             for ((index, c) in s.withIndex()) {
                 if (c != '*') {

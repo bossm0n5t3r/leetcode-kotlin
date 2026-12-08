@@ -38,7 +38,7 @@ class CheckIfArrayPairsAreDivisibleByKTest {
                 //                TestData(intArrayOf(3, 8, 7, 2), 10, true),
                 //                TestData(intArrayOf(75, 5, -5, 75, -2, -3, 88, 10, 10, 87), 85,
                 // true),
-                TestData(intArrayOf(-1, -1, -1, -1, 2, 2, -2, -2), 3, false)
+                TestData(intArrayOf(-1, -1, -1, -1, 2, 2, -2, -2), 3, false),
             )
 
         for (testData in testDataList) {

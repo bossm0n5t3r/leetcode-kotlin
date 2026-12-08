@@ -7,7 +7,7 @@ class OpenTheLock {
     class Solution {
         private data class Lock(val first: Int, val second: Int, val third: Int, val fourth: Int) {
             constructor(
-                str: String
+                str: String,
             ) : this(
                 str[0].toString().toInt(),
                 str[1].toString().toInt(),

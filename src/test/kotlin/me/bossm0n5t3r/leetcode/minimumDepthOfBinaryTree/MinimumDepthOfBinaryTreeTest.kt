@@ -20,7 +20,7 @@ internal class MinimumDepthOfBinaryTreeTest {
                 ),
                 MinimumDepthOfBinaryTreeTestData(
                     TreeNodeUtil.generateTreeNodeOrNull(
-                        listOf(2, null, 3, null, 4, null, 5, null, 6)
+                        listOf(2, null, 3, null, 4, null, 5, null, 6),
                     ),
                     5,
                 ),

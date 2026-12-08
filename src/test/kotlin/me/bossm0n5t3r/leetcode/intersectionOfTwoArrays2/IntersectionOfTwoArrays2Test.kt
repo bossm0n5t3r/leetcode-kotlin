@@ -49,7 +49,7 @@ class IntersectionOfTwoArrays2Test {
             )
         tests.forEach { test ->
             assertTrue(
-                intersectionOfTwoArrays2.intersect(test.num1, test.num2).contentEquals(test.result)
+                intersectionOfTwoArrays2.intersect(test.num1, test.num2).contentEquals(test.result),
             )
         }
     }
