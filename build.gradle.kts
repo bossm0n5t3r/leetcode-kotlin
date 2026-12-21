@@ -26,6 +26,8 @@ dependencies {
 
 application { mainClass.set("MainKt") }
 
+tasks.named<JavaExec>("run") { standardInput = System.`in` }
+
 tasks.test { useJUnitPlatform() }
 
 kotlin { jvmToolchain(libs.versions.jdk.get().toInt()) }
