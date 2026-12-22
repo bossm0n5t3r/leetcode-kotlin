@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.greatestCommonDivisorOfStrings
+package me.bossm0n5t3r.leetcode.greatestcommondivisorofstrings
 
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
@@ -6,16 +6,23 @@ import org.junit.jupiter.api.Test
 class GreatestCommonDivisorOfStringsTest {
     private val sut = GreatestCommonDivisorOfStrings.Solution()
 
-    private data class TestData(val str1: String, val str2: String, val result: String)
+    private class TestData(val str1: String, val str2: String, val result: String)
 
     @Test
     fun test() {
-        val tests =
+        val testDataList =
             listOf(
                 TestData("ABCABC", "ABC", "ABC"),
                 TestData("ABABAB", "ABAB", "AB"),
                 TestData("LEET", "CODE", ""),
+                TestData("AAAAAB", "AAA", ""),
             )
-        tests.forEach { test -> assertEquals(test.result, sut.gcdOfStrings(test.str1, test.str2)) }
+
+        for (testData in testDataList) {
+            assertEquals(
+                testData.result,
+                sut.gcdOfStrings(testData.str1, testData.str2),
+            )
+        }
     }
 }
