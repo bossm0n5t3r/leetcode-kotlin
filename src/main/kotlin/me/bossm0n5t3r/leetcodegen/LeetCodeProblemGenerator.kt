@@ -3,16 +3,14 @@ package me.bossm0n5t3r.leetcodegen
 import java.io.File
 import kotlin.io.path.exists
 import kotlinx.coroutines.runBlocking
+import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.loadGenerateProblemData
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.normalizeExistingPackageToLowercase
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.toPascalCase
 
 object LeetCodeProblemGenerator {
 
-    fun generateProblem(
-        rawInput: String = "",
-        recreateExistingProblem: Boolean = true,
-        recreateExistingTest: Boolean = true,
-    ) {
+    fun generateProblem(data: GenerateProblemData = loadGenerateProblemData()) {
+        val [rawInput, recreateExistingProblem, recreateExistingTest] = data
         val titleSlug = rawInput.toTitleSlug()
         if (titleSlug.isBlank()) {
             run(recreateExistingProblem, recreateExistingTest)

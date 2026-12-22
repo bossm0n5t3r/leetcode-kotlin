@@ -13,6 +13,34 @@ object LeetCodeHelper {
     private val digitWords =
         arrayOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
+    fun loadGenerateProblemData(readLine: () -> String? = ::readlnOrNull): GenerateProblemData =
+        GenerateProblemData(
+            rawInput = readPrompt("Input problem URL [default is empty]", readLine).orEmpty(),
+            recreateExistingProblem =
+                readRecreateAnswer("Recreate problem if already exists? [Y/n]", readLine),
+            recreateExistingTest =
+                readRecreateAnswer("Recreate test if already exists? [Y/n]", readLine),
+        )
+
+    private fun readRecreateAnswer(message: String, readLine: () -> String?): Boolean {
+        while (true) {
+            when (readPrompt(message, readLine)?.lowercase()) {
+                null,
+                "",
+                "y",
+                "yes" -> return true
+                "n",
+                "no" -> return false
+            }
+        }
+    }
+
+    private fun readPrompt(message: String, readLine: () -> String?): String? {
+        print("$message : ")
+        System.out.flush()
+        return readLine()?.trim()
+    }
+
     fun String.toLowerCase() =
         this.substringAfter(". ").replaceLeadingDigits().replace(regex, "").lowercase()
 
