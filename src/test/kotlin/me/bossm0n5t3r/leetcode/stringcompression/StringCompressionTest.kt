@@ -20,6 +20,7 @@ class StringCompressionTest {
                 TestData("aabbccc".toCharArray(), "a2b2c3".toCharArray(), 6),
                 TestData("a".toCharArray(), "a".toCharArray(), 1),
                 TestData("abbbbbbbbbbbb".toCharArray(), "ab12".toCharArray(), 4),
+                TestData(("a".repeat(100) + "b").toCharArray(), "a100b".toCharArray(), 5),
             )
 
         for (testData in testDataList) {

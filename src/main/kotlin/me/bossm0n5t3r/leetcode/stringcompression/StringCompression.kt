@@ -3,30 +3,29 @@ package me.bossm0n5t3r.leetcode.stringcompression
 class StringCompression {
     class Solution {
         fun compress(chars: CharArray): Int {
-            val result = StringBuilder()
-            var prev = chars.first()
-            var count = 1
-            for (i in 1 until chars.size) {
-                val cur = chars[i]
-                if (cur == prev) {
-                    count++
-                    continue
+            var read = 0
+            var write = 0
+            while (read < chars.size) {
+                val start = read
+                val char = chars[read++]
+                while (read < chars.size && chars[read] == char) {
+                    read++
                 }
-                result.append(prev)
+
+                chars[write++] = char
+                val count = read - start
                 if (count > 1) {
-                    result.append(count)
-                    count = 1
+                    var place = 1
+                    while (count / place >= 10) {
+                        place *= 10
+                    }
+                    while (place > 0) {
+                        chars[write++] = (count / place % 10).digitToChar()
+                        place /= 10
+                    }
                 }
-                prev = cur
             }
-            result.append(prev)
-            if (count > 1) {
-                result.append(count)
-            }
-            for (i in result.indices) {
-                chars[i] = result[i]
-            }
-            return result.length
+            return write
         }
     }
 }
