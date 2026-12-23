@@ -28,8 +28,6 @@ class ConstructUniformParityArrayIITest {
 
     @Test
     fun test() {
-        // Example Testcases
-        // [1,4,7] / [2,3] / [4,6]
         val testDataList =
             listOf(
                 TestData(intArrayOf(1, 4, 7), true),
