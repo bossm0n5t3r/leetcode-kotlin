@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.maxNumberOfKSumPairs
+package me.bossm0n5t3r.leetcode.maxnumberofksumpairs
 
 class MaxNumberOfKSumPairs {
     class Solution {
