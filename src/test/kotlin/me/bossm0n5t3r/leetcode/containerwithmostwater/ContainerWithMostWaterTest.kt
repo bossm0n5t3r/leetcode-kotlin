@@ -3,37 +3,25 @@ package me.bossm0n5t3r.leetcode.containerwithmostwater
 import org.junit.jupiter.api.Assertions.assertEquals
 import org.junit.jupiter.api.Test
 
-internal class ContainerWithMostWaterTest {
-    private val containerWithMostWater = ContainerWithMostWater.Solution()
+class ContainerWithMostWaterTest {
+    private val sut = ContainerWithMostWater.Solution()
 
-    private data class ContainerWithMostWaterTestData(val height: IntArray, val result: Int) {
-        override fun equals(other: Any?): Boolean {
-            if (this === other) return true
-            if (javaClass != other?.javaClass) return false
-
-            other as ContainerWithMostWaterTestData
-
-            if (!height.contentEquals(other.height)) return false
-            return result == other.result
-        }
-
-        override fun hashCode(): Int {
-            var result1 = height.contentHashCode()
-            result1 = 31 * result1 + result
-            return result1
-        }
-    }
+    private class TestData(val height: IntArray, val result: Int)
 
     @Test
-    fun maxArea() {
-        val tests =
+    fun test() {
+        val testDataList =
             listOf(
-                ContainerWithMostWaterTestData(intArrayOf(1, 8, 6, 2, 5, 4, 8, 3, 7), 49),
-                ContainerWithMostWaterTestData(intArrayOf(1, 1), 1),
-                ContainerWithMostWaterTestData(intArrayOf(1, 2, 1), 2),
+                TestData(intArrayOf(1, 8, 6, 2, 5, 4, 8, 3, 7), 49),
+                TestData(intArrayOf(1, 1), 1),
+                TestData(intArrayOf(1, 2, 1), 2),
             )
-        tests.forEach { test ->
-            assertEquals(test.result, containerWithMostWater.maxArea(test.height))
+
+        for (testData in testDataList) {
+            assertEquals(
+                testData.result,
+                sut.maxArea(testData.height),
+            )
         }
     }
 }
