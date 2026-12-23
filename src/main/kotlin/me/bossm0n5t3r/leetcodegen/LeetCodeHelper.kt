@@ -155,7 +155,7 @@ object LeetCodeHelper {
                 .directory(projectRoot.toFile())
                 .redirectErrorStream(true)
                 .start()
-        process.inputStream.bufferedReader().use { it.readText() }
+        val _ = process.inputStream.bufferedReader().use { it.readText() }
         return process.waitFor() == 0
     }
 
