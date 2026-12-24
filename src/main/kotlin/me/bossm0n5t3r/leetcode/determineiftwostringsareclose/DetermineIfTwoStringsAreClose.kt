@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.determineIfTwoStringsAreClose
+package me.bossm0n5t3r.leetcode.determineiftwostringsareclose
 
 class DetermineIfTwoStringsAreClose {
     class Solution {
