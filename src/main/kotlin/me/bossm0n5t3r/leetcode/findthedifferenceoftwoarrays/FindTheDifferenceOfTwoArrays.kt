@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.findTheDifferenceOfTwoArrays
+package me.bossm0n5t3r.leetcode.findthedifferenceoftwoarrays
 
 class FindTheDifferenceOfTwoArrays {
     class Solution {
