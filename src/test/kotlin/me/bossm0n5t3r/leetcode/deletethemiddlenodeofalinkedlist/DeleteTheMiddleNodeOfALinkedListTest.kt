@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.deleteTheMiddleNodeOfALinkedList
+package me.bossm0n5t3r.leetcode.deletethemiddlenodeofalinkedlist
 
 import me.bossm0n5t3r.leetcode.utils.ListNode
 import me.bossm0n5t3r.leetcode.utils.ListNodeUtil
@@ -8,11 +8,11 @@ import org.junit.jupiter.api.Test
 class DeleteTheMiddleNodeOfALinkedListTest {
     private val sut = DeleteTheMiddleNodeOfALinkedList.Solution()
 
-    private data class TestData(val head: ListNode?, val result: ListNode?)
+    private class TestData(val head: ListNode?, val result: ListNode?)
 
     @Test
     fun test() {
-        val tests =
+        val testDataList =
             listOf(
                 TestData(
                     ListNodeUtil.generateListNode(1, 3, 4, 7, 1, 2, 6),
@@ -26,9 +26,9 @@ class DeleteTheMiddleNodeOfALinkedListTest {
                 TestData(ListNodeUtil.generateListNode(1), ListNodeUtil.generateListNode()),
             )
 
-        tests.forEach { test ->
-            val result = sut.deleteMiddle(test.head)
-            assertTrue { ListNodeUtil.isEqual(result, test.result) }
+        for (testData in testDataList) {
+            val result = sut.deleteMiddle(testData.head)
+            assertTrue { ListNodeUtil.isEqual(result, testData.result) }
         }
     }
 }

@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.deleteTheMiddleNodeOfALinkedList
+package me.bossm0n5t3r.leetcode.deletethemiddlenodeofalinkedlist
 
 import me.bossm0n5t3r.leetcode.utils.ListNode
 
