@@ -1,17 +1,24 @@
-package me.bossm0n5t3r.leetcode.dota2Senate
-
-import java.util.LinkedList
+package me.bossm0n5t3r.leetcode.dota2senate
 
 class Dota2Senate {
     class Solution {
         fun predictPartyVictory(senate: String): String {
             var bannedRadiant = 0
             var bannedDire = 0
-            var totalRadiants = senate.count { it == 'R' }
-            var totalDires = senate.count { it == 'D' }
-            val queue = LinkedList<Char>().apply { this.addAll(senate.toList()) }
+            var totalRadiants = 0
+            var totalDires = 0
+            for (senator in senate) {
+                when (senator) {
+                    'R' -> totalRadiants++
+                    'D' -> totalDires++
+                }
+            }
+            val queue =
+                ArrayDeque<Char>().apply {
+                    this.addAll(senate.toList())
+                }
             while (totalRadiants != 0 && totalDires != 0) {
-                val cur = queue.poll()
+                val cur = queue.removeFirstOrNull() ?: break
                 if (cur == 'R') {
                     if (bannedRadiant > 0) {
                         bannedRadiant--
@@ -30,7 +37,7 @@ class Dota2Senate {
                     }
                 }
             }
-            return if (queue.poll() == 'R') "Radiant" else "Dire"
+            return if (queue.removeFirstOrNull() == 'R') "Radiant" else "Dire"
         }
     }
 }
