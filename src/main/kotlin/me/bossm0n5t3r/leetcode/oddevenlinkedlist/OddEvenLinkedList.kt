@@ -1,4 +1,4 @@
-package me.bossm0n5t3r.leetcode.oddEvenLinkedList
+package me.bossm0n5t3r.leetcode.oddevenlinkedlist
 
 import me.bossm0n5t3r.leetcode.utils.ListNode
 
