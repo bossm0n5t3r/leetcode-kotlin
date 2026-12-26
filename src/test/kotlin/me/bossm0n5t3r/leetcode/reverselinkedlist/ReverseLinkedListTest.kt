@@ -2,36 +2,30 @@ package me.bossm0n5t3r.leetcode.reverselinkedlist
 
 import me.bossm0n5t3r.leetcode.utils.ListNode
 import me.bossm0n5t3r.leetcode.utils.ListNodeUtil
-import org.junit.jupiter.api.Assertions.assertEquals
+import org.junit.jupiter.api.Assertions.assertTrue
 import org.junit.jupiter.api.Test
 
 class ReverseLinkedListTest {
-    private val reverseLinkedList = ReverseLinkedList.Solution()
+    private val sut = ReverseLinkedList.Solution()
 
-    data class ReverseLinkedListTestData(val head: ListNode?, val result: List<Int>?)
+    private class TestData(val head: ListNode?, val result: ListNode?)
 
     @Test
-    fun reverseList() {
-        val tests =
+    fun test() {
+        val testDataList =
             listOf(
-                ReverseLinkedListTestData(
-                    head = ListNodeUtil.generateListNode(1, 2, 3, 4, 5),
-                    result = listOf(5, 4, 3, 2, 1),
+                TestData(
+                    ListNodeUtil.generateListNode(1, 2, 3, 4, 5),
+                    ListNodeUtil.generateListNode(5, 4, 3, 2, 1),
                 ),
-                ReverseLinkedListTestData(
-                    head = ListNodeUtil.generateListNode(1, 2),
-                    result = listOf(2, 1),
-                ),
-                ReverseLinkedListTestData(
-                    head = ListNodeUtil.generateListNode(),
-                    result = listOf(),
-                ),
+                TestData(ListNodeUtil.generateListNode(1, 2), ListNodeUtil.generateListNode(2, 1)),
+                TestData(ListNodeUtil.generateListNode(), ListNodeUtil.generateListNode()),
             )
-        tests.forEach { test ->
-            assertEquals(
-                test.result,
-                ListNodeUtil.listNodeToList(reverseLinkedList.reverseList(test.head)),
-            )
+
+        for (testData in testDataList) {
+            assertTrue {
+                ListNodeUtil.isEqual(sut.reverseList(testData.head), testData.result)
+            }
         }
     }
 }
