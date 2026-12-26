@@ -1,23 +1,23 @@
-package me.bossm0n5t3r.leetcode.maximumTwinSumOfALinkedList
+package me.bossm0n5t3r.leetcode.maximumtwinsumofalinkedlist
 
 import me.bossm0n5t3r.leetcode.utils.ListNode
 
 class MaximumTwinSumOfALinkedList {
     class Solution {
         fun pairSum(head: ListNode?): Int {
-            var curHead = head
-            var reverse = reverseNode(head)
-            var result = Int.MIN_VALUE
-            while (curHead != null && reverse != null) {
-                val tmp = curHead.`val` + reverse.`val`
-                result = maxOf(result, tmp)
-                curHead = curHead.next
+            var cur = head
+            var reverse = reverseList(cur)
+            var twinSum = 0
+            while (cur != null && reverse != null) {
+                val tmp = cur.`val` + reverse.`val`
+                if (tmp > twinSum) twinSum = tmp
+                cur = cur.next
                 reverse = reverse.next
             }
-            return result
+            return twinSum
         }
 
-        private fun reverseNode(head: ListNode?): ListNode? {
+        private fun reverseList(head: ListNode?): ListNode? {
             if (head?.next == null) return head
             var cur = head
             var last: ListNode? = null
