@@ -13,6 +13,19 @@ object LeetCodeHelper {
     private val digitWords =
         arrayOf("zero", "one", "two", "three", "four", "five", "six", "seven", "eight", "nine")
 
+    private val romanNumeralRegex =
+        Regex("""^m{0,4}(cm|cd|d?c{0,3})(xc|xl|l?x{0,3})(ix|iv|v?i{0,3})$""")
+    private val romanNumeralValues =
+        mapOf(
+            'i' to 1,
+            'v' to 5,
+            'x' to 10,
+            'l' to 50,
+            'c' to 100,
+            'd' to 500,
+            'm' to 1000,
+        )
+
     fun loadGenerateProblemData(readLine: () -> String? = ::readlnOrNull): GenerateProblemData =
         GenerateProblemData(
             rawInput = readPrompt("Input problem URL [default is empty]", readLine).orEmpty(),
@@ -71,6 +84,31 @@ object LeetCodeHelper {
                 }
                 s.lowercase().replaceFirstChar { it.uppercase() }
             }
+    }
+
+    internal fun String.romanNumeralPackageAlias(): String? {
+        val title = substringAfter(". ").trimEnd()
+        val suffix = title.takeLastWhile { it in "IVXLCDM" }
+        val stem = title.dropLast(suffix.length)
+        if (suffix.isEmpty() || stem.lastOrNull()?.isWhitespace() != true) return null
+        val value = romanNumeralToInt(suffix.lowercase()) ?: return null
+        return trimEnd().dropLast(suffix.length).toLowerCase() + value
+    }
+
+    private fun romanNumeralToInt(roman: String): Int? {
+        if (!romanNumeralRegex.matches(roman)) return null
+        var result = 0
+        var previous = 0
+        for (char in roman.reversed()) {
+            val value = romanNumeralValues.getValue(char)
+            if (value < previous) {
+                result -= value
+            } else {
+                result += value
+                previous = value
+            }
+        }
+        return result
     }
 
     fun Path.normalizeExistingPackageToLowercase(): Path {

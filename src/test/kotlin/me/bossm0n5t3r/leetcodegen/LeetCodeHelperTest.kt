@@ -1,5 +1,6 @@
 package me.bossm0n5t3r.leetcodegen
 
+import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.romanNumeralPackageAlias
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.toLowerCase
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.toPascalCase
 import org.junit.jupiter.api.Assertions.assertEquals
@@ -55,6 +56,19 @@ class LeetCodeHelperTest {
 
         assertEquals("onetwothreepattern", problemName.toLowerCase())
         assertEquals("OneTwoThreePattern", problemName.toPascalCase())
+    }
+
+    @Test
+    fun `package alias uses the roman numeral token at the end of the title`() {
+        assertEquals("pathsum3", "437. Path Sum III".romanNumeralPackageAlias())
+        assertEquals(
+            "beautifularrangement2",
+            "667. Beautiful Arrangement II".romanNumeralPackageAlias(),
+        )
+        assertEquals("searcha2dmatrix2", "240. Search a 2D Matrix II".romanNumeralPackageAlias())
+        assertEquals("spiralmatrix4", "2326. Spiral Matrix IV".romanNumeralPackageAlias())
+        assertEquals(null, "69. Sqrt(x)".romanNumeralPackageAlias())
+        assertEquals(null, "726. Number of Atoms in XML".romanNumeralPackageAlias())
     }
 
     private fun readProblemData(vararg lines: String?): GenerateProblemData =

@@ -1,22 +1,28 @@
 package me.bossm0n5t3r.leetcodegen
 
-import java.io.File
+import java.nio.file.Files
+import java.nio.file.LinkOption.NOFOLLOW_LINKS
+import java.nio.file.Path
+import kotlin.io.path.ExperimentalPathApi
+import kotlin.io.path.createDirectories
+import kotlin.io.path.deleteRecursively
 import kotlin.io.path.exists
+import kotlin.io.path.isDirectory
+import kotlin.io.path.listDirectoryEntries
+import kotlin.io.path.name
+import kotlin.io.path.writeText
 import kotlinx.coroutines.runBlocking
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.loadGenerateProblemData
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.normalizeExistingPackageToLowercase
+import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.romanNumeralPackageAlias
 import me.bossm0n5t3r.leetcodegen.LeetCodeHelper.toPascalCase
 
 object LeetCodeProblemGenerator {
 
     fun generateProblem(data: GenerateProblemData = loadGenerateProblemData()) {
-        val [rawInput, recreateExistingProblem, recreateExistingTest] = data
-        val titleSlug = rawInput.toTitleSlug()
-        if (titleSlug.isBlank()) {
-            run(recreateExistingProblem, recreateExistingTest)
-        } else {
-            run(titleSlug, recreateExistingProblem, recreateExistingTest)
-        }
+        val titleSlug = data.rawInput.toTitleSlug()
+        val problem = if (titleSlug.isBlank()) readProblem() else readProblem(titleSlug)
+        generateProblem(problem, data.recreateExistingProblem, data.recreateExistingTest)
     }
 
     private fun String.toTitleSlug(): String {
@@ -28,34 +34,6 @@ object LeetCodeProblemGenerator {
         }
     }
 
-    private fun run(recreateExistingProblem: Boolean, recreateExistingTest: Boolean) {
-        with(readProblem()) {
-            println()
-            println("Problem: $name")
-            println("URL: $url")
-            println()
-            createFiles(recreateExistingProblem)
-            createTest(recreateExistingTest)
-            println("Done!")
-        }
-    }
-
-    private fun run(
-        titleSlug: String,
-        recreateExistingProblem: Boolean,
-        recreateExistingTest: Boolean,
-    ) {
-        with(readProblem(titleSlug)) {
-            println()
-            println("Problem: $name")
-            println("URL: $url")
-            println()
-            createFiles(recreateExistingProblem)
-            createTest(recreateExistingTest)
-            println("Done!")
-        }
-    }
-
     private fun readProblem(): LeetCodeProblem = runBlocking {
         LeetCodeClient.getDailyLeetCodeProblem()
     }
@@ -64,90 +42,112 @@ object LeetCodeProblemGenerator {
         LeetCodeClient.getLeetCodeProblemByTitleSlug(titleSlug)
     }
 
-    private fun LeetCodeProblem.createFiles(recreateExistingProblem: Boolean) {
-        val newProblemPath = problemPath.resolve(filePath).normalizeExistingPackageToLowercase()
-        try {
-            if (newProblemPath.exists()) {
-                if (!recreateExistingProblem) {
-                    println("Existing problem kept. Skipping problem generation.")
-                    return
-                }
-                println("Problem already exists. Recreating...")
-                newProblemPath.toFile().deleteRecursively()
-                println("Previous problem deleted!")
-                println()
+    @OptIn(ExperimentalPathApi::class)
+    internal fun generateProblem(
+        problem: LeetCodeProblem,
+        recreateExistingProblem: Boolean,
+        recreateExistingTest: Boolean,
+        problemRoot: Path = problemPath,
+        testRoot: Path = testPath,
+    ) {
+        println()
+        println("Problem: ${problem.name}")
+        println("URL: ${problem.url}")
+        println()
+
+        val packageName = problem.filePath
+        val arabicAlias = problem.name.romanNumeralPackageAlias()
+        val source = problemRoot.resolve(packageName).normalizeWhenNoRomanAlias(arabicAlias)
+        val test = testRoot.resolve(packageName).normalizeWhenNoRomanAlias(arabicAlias)
+        val aliases =
+            if (arabicAlias == null) {
+                emptyList()
+            } else {
+                source.findPackageAliases(arabicAlias) + test.findPackageAliases(arabicAlias)
             }
 
-            newProblemPath.toFile().mkdirs()
-            println("Created directory: ${newProblemPath.toAbsolutePath()}\n")
-
-            // Create README.md
-            File(newProblemPath.toString(), "README.md")
-                .writeText(
-                    """
-                # $name
-                
-                - [$url]($url)
-                
-                """
-                        .trimIndent(),
-                )
-
-            // Create Problem
-            val pascalCaseProblemName = name.toPascalCase()
-            val sampleCodeString =
-                sampleCodes.joinToString("\n") {
-                    if (it.isNotEmpty()) {
-                        "    ${it.ifBlank { "${it}TODO()" }}"
-                    } else {
-                        ""
-                    }
+        if (aliases.isNotEmpty()) {
+            // Remove the canonical paths first so a retry still detects any remaining aliases.
+            for (path in listOf(source, test)) {
+                check(!path.exists(NOFOLLOW_LINKS) || path.isDirectory(NOFOLLOW_LINKS)) {
+                    "Package path is not a directory: $path"
                 }
-            File(newProblemPath.toString(), "$pascalCaseProblemName.kt")
-                .writeText(
-                    "package me.bossm0n5t3r.leetcode.$filePath\n\n" +
-                        "class $pascalCaseProblemName {\n" +
-                        "${sampleCodeString}\n" +
-                        "}\n",
-                )
-        } catch (e: Exception) {
-            println("Error: ${e.message}")
+            }
+            (listOf(source, test) + aliases).forEach { it.deleteRecursively() }
+        }
+
+        if (source.exists() && !recreateExistingProblem) {
+            println("Existing problem kept. Skipping problem generation.")
+        } else {
+            source.replacePackage { problem.writeProblem(it) }
+        }
+
+        if (test.exists() && !recreateExistingTest) {
+            println("Existing test kept. Skipping test generation.")
+        } else {
+            test.replacePackage { problem.writeTest(it) }
+        }
+
+        println("Done!")
+    }
+
+    private fun Path.normalizeWhenNoRomanAlias(arabicAlias: String?): Path =
+        if (arabicAlias == null) normalizeExistingPackageToLowercase() else this
+
+    private fun Path.findPackageAliases(arabicAlias: String): List<Path> {
+        if (!parent.exists()) return emptyList()
+        return parent.listDirectoryEntries().filter { entry ->
+            entry.name != name &&
+                (entry.name.equals(name, ignoreCase = true) ||
+                    entry.name.equals(arabicAlias, ignoreCase = true)) &&
+                entry.isDirectory(NOFOLLOW_LINKS)
         }
     }
 
-    private fun LeetCodeProblem.createTest(recreateExistingTest: Boolean) {
-        val newTestPath = testPath.resolve(filePath).normalizeExistingPackageToLowercase()
+    @OptIn(ExperimentalPathApi::class)
+    private fun Path.replacePackage(writeFiles: (Path) -> Unit) {
+        val temporaryDirectory = Files.createTempDirectory(parent.createDirectories(), ".$name-")
         try {
-            if (newTestPath.exists()) {
-                if (!recreateExistingTest) {
-                    println("Existing test kept. Skipping test generation.")
-                    return
-                }
-                println("Test already exists. Recreating...")
-                newTestPath.toFile().deleteRecursively()
-                println("Previous test deleted!")
-                println()
-            }
-
-            newTestPath.toFile().mkdirs()
-            println("Created test directory: ${newTestPath.toAbsolutePath()}\n")
-
-            // Create Problem
-            val pascalCaseTestName = name.toPascalCase()
-            val pascalCaseTestClassName = "${pascalCaseTestName}Test"
-
-            File(newTestPath.toString(), "$pascalCaseTestClassName.kt")
-                .writeText(
-                    generateTestFileContent(
-                        packageName = "me.bossm0n5t3r.leetcode.$filePath",
-                        problemClassName = pascalCaseTestName,
-                        testClassName = pascalCaseTestClassName,
-                        methodParametersAndResultAsString = methodParametersAndResultAsString,
-                        exampleTestcases = exampleTestcases,
-                    ),
-                )
-        } catch (e: Exception) {
-            println("Error: ${e.message}")
+            writeFiles(temporaryDirectory)
+            deleteRecursively()
+            Files.move(temporaryDirectory, this)
+            println("Created directory: ${toAbsolutePath()}\n")
+        } finally {
+            temporaryDirectory.deleteRecursively()
         }
+    }
+
+    private fun LeetCodeProblem.writeProblem(directory: Path) {
+        directory.resolve("README.md").writeText("# $name\n\n- [$url]($url)\n")
+
+        val className = name.toPascalCase()
+        val sampleCodeString =
+            sampleCodes.joinToString("\n") {
+                if (it.isNotEmpty()) "    ${it.ifBlank { "${it}TODO()" }}" else ""
+            }
+        directory
+            .resolve("$className.kt")
+            .writeText(
+                "package me.bossm0n5t3r.leetcode.$filePath\n\n" +
+                    "class $className {\n" +
+                    "$sampleCodeString\n" +
+                    "}\n",
+            )
+    }
+
+    private fun LeetCodeProblem.writeTest(directory: Path) {
+        val className = name.toPascalCase()
+        val testClassName = "${className}Test"
+        directory
+            .resolve("$testClassName.kt")
+            .writeText(
+                generateTestFileContent(
+                    packageName = "me.bossm0n5t3r.leetcode.$filePath",
+                    problemClassName = className,
+                    testClassName = testClassName,
+                    methodParametersAndResultAsString = methodParametersAndResultAsString,
+                    exampleTestcases = exampleTestcases,
+                ),
+            )
     }
 }
